@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard__header">
+        <div>
+          <p class="dashboard__eyebrow">Team overview</p>
+          <h1>Project Pulse</h1>
+        </div>
+        <p class="dashboard__summary" id="project-summary" aria-live="polite"></p>
+      </header>
+
+      <section class="project-grid" id="project-grid" aria-label="Project status overview" aria-live="polite">
+        <p class="dashboard__status">Loading projects...</p>
+      </section>
+    </main>
+
+    <script>
+      const grid = document.querySelector("#project-grid");
+      const summary = document.querySelector("#project-summary");
+
+      const escapeText = (value) =>
+        String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+
+      const statusClass = (status) => {
+        const normalized = String(status).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        return normalized ? `status--${normalized}` : "status--unknown";
+      };
+
+      const priorityClass = (priority) => {
+        const normalized = String(priority).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        return normalized ? `priority--${normalized}` : "priority--unknown";
+      };
+
+      fetch("project-data.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Project data request failed (${response.status})`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (!Array.isArray(data.projects)) {
+            throw new Error("Project data must contain a projects array");
+          }
+
+          const projects = data.projects;
+          summary.textContent = `${projects.length} ${projects.length === 1 ? "project" : "projects"} in view`;
+
+          if (projects.length === 0) {
+            grid.innerHTML = '<p class="dashboard__status">No projects are currently listed.</p>';
+            return;
+          }
+
+          grid.innerHTML = projects
+            .map(
+              (project) => `
+                <article class="project-card">
+                  <div class="project-card__topline">
+                    <h2>${escapeText(project.name)}</h2>
+                    <span class="status-badge ${statusClass(project.status)}">
+                      ${escapeText(project.status)}
+                    </span>
+                  </div>
+                  <p class="project-card__owner">
+                    <span>Owner</span>
+                    ${escapeText(project.owner)}
+                  </p>
+                  <div class="project-card__details">
+                    <div>
+                      <span class="project-card__label">Recent activity</span>
+                      <p>${escapeText(project.recentActivity)}</p>
+                    </div>
+                    <div>
+                      <span class="project-card__label">Priority</span>
+                      <p class="priority-badge ${priorityClass(project.priority)}">
+                        ${escapeText(project.priority)}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              `,
+            )
+            .join("");
+        })
+        .catch((error) => {
+          console.error(error);
+          summary.textContent = "Unable to load projects";
+          grid.innerHTML = '<p class="dashboard__status dashboard__status--error" role="alert">Project data could not be loaded. Start the dashboard with the launch configuration or try again.</p>';
+        });
+    </script>
+  </body>
+</html>

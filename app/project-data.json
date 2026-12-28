@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "name": "Atlas Mobile",
+      "owner": "Maya Chen",
+      "status": "In Progress",
+      "recentActivity": "Beta checklist updated 2 hours ago",
+      "priority": "High"
+    },
+    {
+      "name": "Lumen Analytics",
+      "owner": "Jordan Lee",
+      "status": "Active",
+      "recentActivity": "Dashboard metrics shipped yesterday",
+      "priority": "Medium"
+    },
+    {
+      "name": "Orbit Onboarding",
+      "owner": "Priya Shah",
+      "status": "At Risk",
+      "recentActivity": "Dependency review blocked on Friday",
+      "priority": "Critical"
+    },
+    {
+      "name": "Northstar Docs",
+      "owner": "Alex Rivera",
+      "status": "Planned",
+      "recentActivity": "Content migration scheduled for Monday",
+      "priority": "Low"
+    },
+    {
+      "name": "Beacon API",
+      "owner": "Sam Walker",
+      "status": "Active",
+      "recentActivity": "Rate-limit tests passed 30 minutes ago",
+      "priority": "High"
+    },
+    {
+      "name": "Pulse Research",
+      "owner": "Noah Kim",
+      "status": "Paused",
+      "recentActivity": "Participant interviews on hold",
+      "priority": "Medium"
+    }
+  ]
+}
